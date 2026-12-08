@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff6df" />
+    <meta
+      name="description"
+      content="Rate your waffle from the end-of-year school celebration and help make the next one even better."
+    />
+    <title>Rate your visit | Waffle & Wonder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #4b3628;
+        --muted: #8b7765;
+        --berry: #b86e39;
+        --berry-dark: #92512d;
+        --cream: #fff9eb;
+        --paper: #fffdf7;
+        --line: #efe3cc;
+        --gold: #e7a72e;
+        --shadow: 0 22px 60px rgb(113 76 37 / 12%);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(
+            ellipse at 87% 14%,
+            rgb(255 226 153 / 35%),
+            transparent 29rem
+          ),
+          radial-gradient(
+            ellipse at 4% 88%,
+            rgb(236 207 160 / 27%),
+            transparent 27rem
+          ),
+          var(--cream);
+        font-family: "Nunito", "Trebuchet MS", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+
+      .page {
+        width: min(100% - 40px, 1080px);
+        margin: 0 auto;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 28px 0;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        color: var(--ink);
+        font-family:
+          "Fredoka", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 37px;
+        height: 37px;
+        place-items: center;
+        border-radius: 14px;
+        background: #f8dfaa;
+        font-size: 20px;
+      }
+
+      .header-note {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      main {
+        display: grid;
+        min-height: calc(100vh - 94px);
+        grid-template-columns: minmax(0, 0.9fr) minmax(400px, 1fr);
+        align-items: center;
+        gap: clamp(42px, 8vw, 104px);
+        padding: 30px 0 72px;
+      }
+
+      .intro {
+        padding: 10px 0 34px;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 20px;
+        color: #a96536;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 24px;
+        height: 1px;
+        background: currentColor;
+        content: "";
+      }
+
+      h1 {
+        max-width: 480px;
+        margin: 0;
+        font-family:
+          "Fredoka", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+        font-size: clamp(46px, 6vw, 74px);
+        font-weight: 500;
+        letter-spacing: -0.035em;
+        line-height: 1.03;
+      }
+
+      h1 span {
+        color: var(--berry);
+      }
+
+      .intro-copy {
+        max-width: 380px;
+        margin: 23px 0 0;
+        color: var(--muted);
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.75;
+      }
+
+      .waffle-art {
+        position: relative;
+        display: grid;
+        width: min(100%, 340px);
+        aspect-ratio: 1 / 0.68;
+        margin: 52px 0 0 8px;
+        place-items: center;
+        transform: rotate(-7deg);
+      }
+
+      .waffle {
+        position: relative;
+        width: 74%;
+        aspect-ratio: 1;
+        overflow: hidden;
+        border: 10px solid #dfaa4a;
+        border-radius: 27px;
+        background:
+          linear-gradient(
+            90deg,
+            transparent 43%,
+            rgb(135 75 29 / 27%) 44% 48%,
+            transparent 49% 92%,
+            rgb(135 75 29 / 24%) 93% 97%,
+            transparent 98%
+          ),
+          linear-gradient(
+            transparent 43%,
+            rgb(135 75 29 / 27%) 44% 48%,
+            transparent 49% 92%,
+            rgb(135 75 29 / 24%) 93% 97%,
+            transparent 98%
+          ),
+          repeating-linear-gradient(
+            45deg,
+            #f7d27b,
+            #f7d27b 12px,
+            #eab85b 13px,
+            #eab85b 23px
+          );
+        border-radius: 27px;
+        box-shadow:
+          inset 0 0 0 2px rgb(255 245 217 / 75%),
+          0 16px 27px rgb(120 72 26 / 16%);
+      }
+
+      .waffle::after {
+        position: absolute;
+        inset: 9px;
+        border: 1px solid rgb(255 241 212 / 50%);
+        border-radius: 16px;
+        content: "";
+      }
+
+      .waffle-face {
+        position: absolute;
+        z-index: 2;
+        bottom: 24%;
+        left: 50%;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #704b35;
+        box-shadow:
+          23px 0 #704b35,
+          -10px 15px 0 4px #dca078,
+          33px 15px 0 4px #dca078;
+        transform: translateX(-11px);
+      }
+
+      .waffle-face::after {
+        position: absolute;
+        top: 10px;
+        left: 12px;
+        width: 10px;
+        height: 6px;
+        border-bottom: 2px solid #704b35;
+        border-radius: 0 0 50% 50%;
+        content: "";
+      }
+
+      .berry {
+        position: absolute;
+        z-index: 1;
+        width: 34px;
+        height: 34px;
+        border: 3px solid #fff1d2;
+        border-radius: 50%;
+        background: #b86e39;
+        box-shadow:
+          30px 22px 0 -4px #b86e39,
+          -22px 32px 0 -5px #b86e39;
+        transform: translate(-18px, -15px);
+      }
+
+      .butter {
+        position: absolute;
+        z-index: 2;
+        top: 21%;
+        right: 24%;
+        width: 42px;
+        height: 31px;
+        border: 2px solid rgb(191 132 46 / 24%);
+        border-radius: 10px;
+        background: #ffeda9;
+        transform: rotate(20deg);
+      }
+
+      .sprinkle {
+        position: absolute;
+        right: 3%;
+        bottom: 1%;
+        color: #b86e39;
+        font-size: 38px;
+        transform: rotate(10deg);
+      }
+
+      .form-card {
+        width: 100%;
+        padding: clamp(26px, 4vw, 42px);
+        border: 2px solid #fff;
+        border-radius: 28px;
+        background: var(--paper);
+        box-shadow: var(--shadow);
+      }
+
+      .form-heading {
+        margin: 0;
+        font-family:
+          "Fredoka", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+        font-size: 29px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+
+      .form-subheading {
+        margin: 9px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.6;
+      }
+
+      fieldset {
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+
+      .rating-field {
+        margin-top: 29px;
+      }
+
+      .field-label,
+      legend {
+        display: block;
+        margin-bottom: 12px;
+        color: #594532;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .rating-options {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        gap: 7px;
+      }
+
+      .rating-options input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+
+      .rating-options label {
+        display: grid;
+        width: 43px;
+        height: 43px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        color: #c9b9a8;
+        cursor: pointer;
+        font-size: 25px;
+        transition:
+          background 0.15s ease,
+          border-color 0.15s ease,
+          color 0.15s ease,
+          transform 0.15s ease;
+      }
+
+      .rating-options label:hover {
+        transform: translateY(-2px);
+      }
+      .rating-options label:hover,
+      .rating-options label:hover ~ label,
+      .rating-options input:checked ~ label {
+        border-color: #f4dfb9;
+        background: #fff4d8;
+        color: var(--gold);
+      }
+
+      .rating-options input:focus-visible + label {
+        outline: 3px solid rgb(145 76 58 / 35%);
+        outline-offset: 3px;
+      }
+
+      .rating-hint {
+        min-height: 19px;
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .category-field {
+        margin-top: 22px;
+      }
+
+      .category-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .category-option {
+        position: relative;
+      }
+
+      .category-option input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+      }
+
+      .category-option label {
+        display: inline-flex;
+        min-height: 35px;
+        align-items: center;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: #6f6074;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+        transition: 0.15s ease;
+      }
+
+      .category-option input:checked + label {
+        border-color: #e6c789;
+        background: #fff7e4;
+        color: var(--berry-dark);
+      }
+
+      .category-option input:focus-visible + label {
+        outline: 3px solid rgb(145 76 58 / 30%);
+        outline-offset: 2px;
+      }
+
+      .message-field {
+        margin-top: 22px;
+      }
+
+      textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #fffef9;
+        color: var(--ink);
+        font-size: 13px;
+        outline: none;
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      textarea {
+        min-height: 91px;
+        padding: 12px 13px;
+        resize: vertical;
+      }
+
+      textarea::placeholder {
+        color: #aa9a84;
+      }
+
+      textarea:focus {
+        border-color: #c68e79;
+        box-shadow: 0 0 0 3px rgb(145 76 58 / 10%);
+      }
+
+      .optional {
+        margin-left: 4px;
+        color: #a3978d;
+        font-size: 11px;
+        font-weight: 400;
+      }
+
+      .submit-button {
+        display: flex;
+        width: 100%;
+        min-height: 50px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        margin-top: 24px;
+        border: 0;
+        border-radius: 15px;
+        background: var(--berry);
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+        transition:
+          background 0.15s ease,
+          transform 0.15s ease;
+      }
+
+      .submit-button:hover {
+        background: var(--berry-dark);
+        transform: translateY(-1px);
+      }
+      .submit-button:focus-visible {
+        outline: 3px solid rgb(145 76 58 / 35%);
+        outline-offset: 3px;
+      }
+      .submit-button span {
+        font-size: 17px;
+      }
+
+      .privacy-note {
+        margin: 13px 0 0;
+        color: #998b80;
+        font-size: 10px;
+        line-height: 1.55;
+        text-align: center;
+      }
+
+      .success-message {
+        margin: 16px 0 0;
+        padding: 12px 14px;
+        border: 1px solid #d9e8d7;
+        border-radius: 14px;
+        background: #fff7df;
+        color: #74532b;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .success-message[hidden] {
+        display: none;
+      }
+
+      @media (max-width: 800px) {
+        .page {
+          width: min(100% - 32px, 570px);
+        }
+        header {
+          padding: 20px 0;
+        }
+        main {
+          min-height: auto;
+          grid-template-columns: 1fr;
+          gap: 4px;
+          padding: 34px 0 54px;
+        }
+        .intro {
+          padding: 0 0 18px;
+        }
+        h1 {
+          max-width: 520px;
+          font-size: clamp(47px, 11vw, 68px);
+        }
+        .intro-copy {
+          margin-top: 15px;
+          font-size: 15px;
+        }
+        .waffle-art {
+          display: none;
+        }
+        .form-card {
+          padding: clamp(24px, 7vw, 38px);
+        }
+      }
+
+      @media (max-width: 400px) {
+        .page {
+          width: calc(100% - 24px);
+        }
+        .header-note {
+          font-size: 11px;
+        }
+        .form-card {
+          padding: 23px 19px;
+        }
+        .rating-options {
+          gap: 5px;
+        }
+        .rating-options label {
+          width: 40px;
+          height: 40px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <a class="brand" href="#" aria-label="Waffle and Wonder home">
+          <span class="brand-mark" aria-hidden="true">🧇</span>
+          <span>Waffle &amp; Wonder</span>
+        </a>
+        <span class="header-note">End-of-year celebration!</span>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow">Thanks for stopping by!</p>
+          <h1 id="page-title">How was your <span>waffle?</span></h1>
+          <p class="intro-copy">
+            we are serving waffles at our school’s end-of-year celebration! Tell
+            me what you thought so we can make the next batch even better.
+          </p>
+          <div class="waffle-art" aria-hidden="true">
+            <div class="waffle">
+              <span class="berry"></span><span class="butter"></span
+              ><span class="waffle-face"></span>
+            </div>
+            <span class="sprinkle">✳</span>
+          </div>
+        </section>
+
+        <section class="form-card" aria-labelledby="form-title">
+          <h2 class="form-heading" id="form-title">Tell me what you think!</h2>
+          <p class="form-subheading">
+            Pick a star and share your favorite part of your waffle.
+          </p>
+
+          <form id="feedback-form">
+            <fieldset class="rating-field">
+              <legend>How would you rate your experience?</legend>
+              <div class="rating-options" aria-describedby="rating-hint">
+                <input
+                  id="rating-5"
+                  name="rating"
+                  type="radio"
+                  value="5"
+                  required
+                />
+                <label for="rating-5" title="5 stars" aria-label="5 stars"
+                  >★</label
+                >
+                <input id="rating-4" name="rating" type="radio" value="4" />
+                <label for="rating-4" title="4 stars" aria-label="4 stars"
+                  >★</label
+                >
+                <input id="rating-3" name="rating" type="radio" value="3" />
+                <label for="rating-3" title="3 stars" aria-label="3 stars"
+                  >★</label
+                >
+                <input id="rating-2" name="rating" type="radio" value="2" />
+                <label for="rating-2" title="2 stars" aria-label="2 stars"
+                  >★</label
+                >
+                <input id="rating-1" name="rating" type="radio" value="1" />
+                <label for="rating-1" title="1 star" aria-label="1 star"
+                  >★</label
+                >
+              </div>
+              <p class="rating-hint" id="rating-hint">
+                Choose a rating from 1 to 5 stars
+              </p>
+            </fieldset>
+
+            <fieldset class="category-field">
+              <legend>
+                What was your favorite? <span class="optional">Choose any</span>
+              </legend>
+              <div class="category-list">
+                <span class="category-option"
+                  ><input
+                    id="taste"
+                    name="highlights"
+                    type="checkbox"
+                    value="Taste"
+                  /><label for="taste">The taste</label></span
+                >
+                <span class="category-option"
+                  ><input
+                    id="toppings"
+                    name="highlights"
+                    type="checkbox"
+                    value="Toppings"
+                  /><label for="toppings">The toppings</label></span
+                >
+                <span class="category-option"
+                  ><input
+                    id="fresh"
+                    name="highlights"
+                    type="checkbox"
+                    value="Fresh and warm"
+                  /><label for="fresh">Fresh &amp; warm</label></span
+                >
+                <span class="category-option"
+                  ><input
+                    id="value"
+                    name="highlights"
+                    type="checkbox"
+                    value="Value"
+                  /><label for="value">Good value</label></span
+                >
+              </div>
+            </fieldset>
+
+            <div class="message-field">
+              <label class="field-label" for="message"
+                >Anything else you'd like us to know?
+                <span class="optional">Optional</span></label
+              >
+              <textarea
+                id="message"
+                name="message"
+                maxlength="1000"
+                placeholder="Your favorite topping, a kind word, or an idea for next time…"
+              ></textarea>
+            </div>
+
+            <button class="submit-button" type="submit">
+              Share my feedback <span aria-hidden="true">→</span>
+            </button>
+            <p class="privacy-note">
+              This page is a demo. Feedback isn’t saved or sent anywhere yet.
+            </p>
+            <p
+              class="success-message"
+              id="success-message"
+              role="status"
+              aria-live="polite"
+              tabindex="-1"
+              hidden
+            ></p>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const form = document.querySelector("#feedback-form");
+      const successMessage = document.querySelector("#success-message");
+      const ratingHint = document.querySelector("#rating-hint");
+      const ratingInputs = document.querySelectorAll('input[name="rating"]');
+
+      ratingInputs.forEach((input) => {
+        input.addEventListener("change", () => {
+          const rating = Number(input.value);
+          ratingHint.textContent =
+            rating === 1
+              ? "1 star — we’ll work to do better"
+              : rating === 5
+                ? "5 stars — that’s wonderful, thank you!"
+                : `${rating} stars — thanks for letting us know`;
+        });
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+
+        const rating = new FormData(form).get("rating");
+        successMessage.textContent = `Thanks for sharing your ${rating}-star rating! Your feedback isn’t saved, but I really appreciate you taking the time.`;
+        successMessage.hidden = false;
+        successMessage.focus();
+      });
+    </script>
+  </body>
+</html>
